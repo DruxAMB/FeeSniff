@@ -8,7 +8,8 @@ const ECOSYSTEMS = [
     "Bankr Doppler",
     "Bankr Clanker v4",
     "Pons v1",
-    "Pons v2"
+    "Pons v2",
+    "Orynth"
 ];
 
 export default function SupportedPlatforms() {
