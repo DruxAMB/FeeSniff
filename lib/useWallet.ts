@@ -10,6 +10,7 @@ import type { Account, Chain, Client, Transport } from "viem";
 import { useConnectModal } from "@rainbow-me/rainbowkit";
 
 const BASE_CHAIN_ID = 8453;
+const ROBINHOOD_CHAIN_ID = 4663;
 
 // ─── Ethers Helpers ──────────────────────────────────────────
 
@@ -85,11 +86,18 @@ export function useWallet() {
     }
   }, [switchChain]);
 
+  const switchToRobinhood = useCallback(() => {
+    if (switchChain) {
+      switchChain({ chainId: ROBINHOOD_CHAIN_ID });
+    }
+  }, [switchChain]);
+
   return {
     address: address || null,
     isConnected,
     chainId,
     isOnBase: chainId === BASE_CHAIN_ID,
+    isOnRobinhood: chainId === ROBINHOOD_CHAIN_ID,
     provider,
     signer,
     isConnecting,
@@ -97,6 +105,7 @@ export function useWallet() {
     connect: connectWallet,
     disconnect,
     switchToBase,
+    switchToRobinhood,
     error: null,
     clearError: () => {},
   };

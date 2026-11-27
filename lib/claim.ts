@@ -8,7 +8,7 @@ export const CLAIM_CONTRACT_ADDRESS = "0x219a8dDAf088a936eB580cc492ae755e433b382
 export const SNIFF_TOKEN_ADDRESS = "0x1e59A76e58E07e988d97aa7d89Eb15dc4BF18b07";
 export const SNIFF_DECIMALS = 18;
 
-// ─── Contract ABI (minimal — only functions used by frontend) ─
+// ─── Contract ABI (minimal - only functions used by frontend) ─
 export const CLAIM_CONTRACT_ABI = [
   // Read functions
   "function canClaim(address user) view returns (bool)",

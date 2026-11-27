@@ -10,7 +10,7 @@ import TermsOfService from "@/components/TermsOfService";
 import type { AnalysisResult, AnalysisError } from "@/lib/types";
 import Image from "next/image";
 
-// Example token on Base — a known taxed token for demo
+// Example token on Base - a known taxed token for demo
 const EXAMPLE_ADDRESS = "0xF35452565ABe5c1A81C8faA35169a754732b5B07";
 
 type AppState = "search" | "loading" | "results" | "error";
@@ -203,12 +203,12 @@ export default function Home() {
         <p className="text-xs" style={{ color: "var(--text-muted)" }}>
           built with love for free by{" "}
           <a
-            href="https://druxamb.dev/contact"
+            href="https://x.com/druxambcrypto"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-primary transition-colors font-medium underline underline-offset-4"
+            className="hover:text-accent-primary transition-colors font-medium underline underline-offset-4"
           >
-            DruxAMB
+            @druxambcrypto
           </a>
         </p>
         <TermsOfService />

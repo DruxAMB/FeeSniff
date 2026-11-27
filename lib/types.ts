@@ -12,6 +12,7 @@ export type ChainConfig = {
   clankerLpLocker?: string;
   nativeSymbol: string;
   icon: string;
+  iconSrc?: string;
   enabled: boolean;
 };
 
@@ -40,7 +41,14 @@ export type FeeIncome = {
   unclaimedEth?: string;
   unclaimedUsd?: string | null;
   unclaimedTokenAmount?: string;
+  claimedTokenAmount?: string;
   tokenSymbol?: string;
+  // Non-ETH quote asset earnings (e.g. USDG-paired Pons launches)
+  quoteAsset?: {
+    symbol: string;
+    claimed: string;
+    unclaimed: string;
+  };
   txCount: number;
   recentTxs: FeeTransaction[];
 };
@@ -69,7 +77,7 @@ export type AnalysisResult = {
   tokenTrades: FeeTransaction[];
   volumeEth?: string;
   poolName?: string;
-  platform?: "clanker" | "wow" | "bankr" | "generic";
+  platform?: "clanker" | "wow" | "bankr" | "pons" | "orynth" | "generic";
   subPlatform?: string;
   securityRisk?: SecurityRisk;
 };

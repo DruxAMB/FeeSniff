@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ═══════════════════════════════════════════════════
-   TokenSniff — High Contrast B&W Design System
+   TokenSniff - High Contrast B&W Design System
    ═══════════════════════════════════════════════════ */
 
 :root {
@@ -53,6 +53,10 @@
   --accent-primary: #ffffff;
   --accent-secondary: #ffffff;
   --accent-gradient: linear-gradient(135deg, #ffffff, #888888);
+
+  --status-green: #ffffff;
+  --status-yellow: #ffffff;
+  --status-red: #ffffff;
 
   --glass-bg: #000000;
   --glass-border: #ffffff;

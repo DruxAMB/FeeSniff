@@ -34,7 +34,7 @@ export default function BubbleMapModal({
                     <div className="items-center">
                         <button
                             onClick={onClose}
-                            className="p-1.5 rounded-lg hover:bg-white/10 transition-colors"
+                            className="p-1.5 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
                         >
                             ✕
                         </button>

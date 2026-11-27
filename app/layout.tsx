@@ -19,12 +19,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TokenSniff — See how much token creators earn in fees",
+  metadataBase: new URL("https://tokensniff.fun"),
+  title: "TokenSniff - See how much token creators earn in fees",
   description:
     "Paste any token contract address and instantly see the buy/sell, fee wallets, and total fees the creator has earned.",
   keywords: ["token fees", "crypto tax", "fee tracker", "base", "dex", "token analyzer"],
   openGraph: {
-    title: "TokenSniff — Token Fee Tracker",
+    title: "TokenSniff - Token Fee Tracker",
     description: "See how much token creators earn in fees. Paste a contract address to start.",
     type: "website",
     images: [
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TokenSniff — Token Fee Tracker",
+    title: "TokenSniff - Token Fee Tracker",
     description: "See how much token creators earn in fees. Paste a contract address to start.",
     images: ["/og-image.png"],
   },
@@ -67,12 +68,26 @@ export default function RootLayout({
                   <span className="gradient-text">tokenSniff</span>
                 </a>
                 <div className="flex items-center gap-4">
+                  <a
+                    href="/tokenomics"
+                    className="text-xs font-medium transition-colors opacity-60 hover:opacity-100 cursor-pointer"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    Tokenomics
+                  </a>
+                  <a
+                    href="/claim"
+                    className="text-xs font-medium transition-colors opacity-60 hover:opacity-100 cursor-pointer"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    Airdrop
+                  </a>
                   <ClaimWrapper />
                   <a
                     href="https://t.me/tokensniff"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-primary transition-colors opacity-60 hover:opacity-100"
+                    className="hover:text-accent-primary transition-colors opacity-60 hover:opacity-100"
                     aria-label="Join TokenSniff Telegram"
                   >
                     <svg
@@ -87,7 +102,7 @@ export default function RootLayout({
                     href="https://x.com/tokensniff"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-primary transition-colors opacity-60 hover:opacity-100"
+                    className="hover:text-accent-primary transition-colors opacity-60 hover:opacity-100"
                     aria-label="Follow TokenSniff on X"
                   >
                     <svg

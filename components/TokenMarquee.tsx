@@ -2,18 +2,17 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 interface TokenData {
     symbol: string;
     marketCap: string;
-    buyLink: string;
 }
 
 export default function TokenMarquee() {
     const [tokenData, setTokenData] = useState<TokenData>({
         symbol: "$NOSEY",
-        marketCap: "...",
-        buyLink: "#"
+        marketCap: "..."
     });
 
     useEffect(() => {
@@ -23,8 +22,7 @@ export default function TokenMarquee() {
                 const data = await res.json();
                 setTokenData({
                     symbol: data.symbol || "$NOSEY",
-                    marketCap: data.marketCap || "...",
-                    buyLink: data.buyLink || "#"
+                    marketCap: data.marketCap || "..."
                 });
             } catch (error) {
                 console.error("Failed to fetch token data:", error);
@@ -48,15 +46,17 @@ export default function TokenMarquee() {
                 <span className="text-green-400">{tokenData.marketCap}</span>
             </span>
 
-            <a
-                href={tokenData.buyLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 bg-(--accent-primary)/10 border border-(--accent-primary)/20 px-3 py-1 rounded-full hover:bg-(--accent-primary)/20 transition-all active:scale-95"
-            >
-                <span className="text-[10px]">🛒</span>
-                <span className="gradient-text font-black tracking-tighter uppercase text-[10px]">Buy Now</span>
-            </a>
+            <span className="flex items-center gap-2">
+                <span style={{ color: "var(--text-muted)" }} className="opacity-60">coming to</span>
+                <Image
+                    src="/chains/robinhood.svg"
+                    alt="Robinhood"
+                    width={14}
+                    height={14}
+                    className="brightness-0 dark:invert"
+                />
+                <span style={{ color: "var(--text-primary)" }}>Robinhood</span>
+            </span>
 
             <span style={{ color: "var(--border-subtle)" }} className="opacity-30">•</span>
         </div>

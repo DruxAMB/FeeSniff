@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Search, ChevronDown, Loader2 } from "lucide-react";
 import { CHAINS, DEFAULT_CHAIN } from "@/lib/chains";
 import type { ChainConfig } from "@/lib/types";
+import ChainIcon from "./ChainIcon";
 
 type SearchBarProps = {
     onSubmit: (address: string, chain: string) => void;
@@ -27,7 +28,7 @@ export default function SearchBar({ onSubmit, isLoading }: SearchBarProps) {
         }
 
         if (!/^0x[a-fA-F0-9]{40}$/.test(trimmed)) {
-            setError("Invalid address format — must be a 42-character hex address");
+            setError("Invalid address format - must be a 42-character hex address");
             return;
         }
 
@@ -59,7 +60,7 @@ export default function SearchBar({ onSubmit, isLoading }: SearchBarProps) {
                             color: "var(--text-primary)",
                         }}
                     >
-                        <span>{selectedChain.icon}</span>
+                        <ChainIcon chain={selectedChain} />
                         <span className="hidden sm:inline">{selectedChain.name}</span>
                         <ChevronDown className="h-3.5 w-3.5" style={{ color: "var(--text-muted)" }} />
                     </button>
@@ -88,7 +89,7 @@ export default function SearchBar({ onSubmit, isLoading }: SearchBarProps) {
                                                 : "transparent",
                                     }}
                                 >
-                                    <span>{chain.icon}</span>
+                                    <ChainIcon chain={chain} />
                                     <span>{chain.name}</span>
                                     {!chain.enabled && (
                                         <span

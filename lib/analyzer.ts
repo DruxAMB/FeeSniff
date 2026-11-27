@@ -11,6 +11,8 @@ import type {
   HolderInfo,
 } from "./types";
 import { getChain, ETHERSCAN_V2_API } from "./chains";
+import { detectPonsLaunch, getPonsFeeIncome, PonsLaunch } from "./pons";
+import { detectOrynthLaunch, getOrynthFeeIncome, OrynthLaunch } from "./orynth";
 
 // ─── Common fee-related getter names ────────────────────────
 // These are tried in order against the contract ABI to detect fee wallets & tax rates.
@@ -127,14 +129,14 @@ async function explorerFetch(
   if (blockscoutV1) {
     const url = `${blockscoutV1}?${query}`;
     try {
-      const res = await fetch(url);
+      const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
       if (res.ok) return res.json();
     } catch {}
   }
 
   // Fallback to Etherscan
   const url = `${ETHERSCAN_V2_API}?chainid=${chain.chainId}&${query}&apikey=${ETHERSCAN_API_KEY}`;
-  const res = await fetch(url);
+  const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
   if (!res.ok) throw new Error(`Explorer API returned ${res.status}`);
   return res.json();
 }
@@ -153,7 +155,7 @@ export async function getContractSource(
 ): Promise<ContractSourceResult> {
   const url = `${chain.blockscoutApi}/smart-contracts/${address}`;
   try {
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
     if (!res.ok) {
       // Fallback to Etherscan if Blockscout fails
       return getContractSourceEtherscan(address, chain);
@@ -248,7 +250,7 @@ export async function getDeployer(
 ): Promise<{ deployer: string; deployedAt: string } | null> {
   const url = `${chain.blockscoutApi}/addresses/${address}`;
   try {
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
     if (res.ok) {
         const data = await res.json();
         if (data.creator_address_hash) {
@@ -256,7 +258,7 @@ export async function getDeployer(
             if (data.creation_tx_hash) {
                 try {
                     const txUrl = `${chain.blockscoutApi}/transactions/${data.creation_tx_hash}`;
-                    const txRes = await fetch(txUrl);
+                    const txRes = await fetch(txUrl, { signal: AbortSignal.timeout(10000) });
                     const txData = await txRes.json();
                     if (txData.timestamp) {
                         deployedAt = new Date(txData.timestamp).toISOString();
@@ -322,7 +324,7 @@ export async function detectTaxRates(
           return num;
         }
       } catch {
-        // Getter doesn't exist or failed — try next
+        // Getter doesn't exist or failed - try next
       }
     }
     return null;
@@ -382,7 +384,7 @@ export async function detectFeeWallets(
     }
   };
 
-  // Pass 1: Try known fee wallet getter names — ALL IN PARALLEL
+  // Pass 1: Try known fee wallet getter names - ALL IN PARALLEL
   const knownGetters = FEE_WALLET_GETTERS.filter(name => {
     try { iface.getFunction(name); return true; } catch { return false; }
   });
@@ -401,7 +403,7 @@ export async function detectFeeWallets(
     }
   }
 
-  // Pass 2: If no known getters matched, scan ALL zero-arg address functions — IN PARALLEL
+  // Pass 2: If no known getters matched, scan ALL zero-arg address functions - IN PARALLEL
   if (wallets.length === 0) {
     const addressFns = iface.fragments
       .filter((f): f is ethers.FunctionFragment => {
@@ -475,7 +477,7 @@ export async function findLPPool(
   type PoolQuery = { priority: number; promise: Promise<string | null> };
   const queries: PoolQuery[] = [];
 
-  // 1. Uniswap V3 — all fee tiers in parallel
+  // 1. Uniswap V3 - all fee tiers in parallel
   if (chain.uniV3Factory) {
     const factory = new ethers.Contract(chain.uniV3Factory, ["function getPool(address,address,uint24) view returns (address)"], provider);
     for (let i = 0; i < UNI_V3_FEE_TIERS.length; i++) {
@@ -574,7 +576,7 @@ async function fetchBlockscoutIncomingTxs(
 
   try {
     while (url && pages < MAX_PAGES) {
-      const res = await fetch(url);
+      const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
       if (!res.ok) {
         return null;
       }
@@ -637,7 +639,7 @@ async function fetchBlockscoutOutgoingTxs(
 
   try {
     while (url && pages < MAX_PAGES) {
-      const res = await fetch(url);
+      const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
       if (!res.ok) return null;
 
       const data = (await res.json()) as BlockscoutResponse;
@@ -720,7 +722,7 @@ async function fetchBlockscoutWethTransfers(
 
   try {
     while (url && pages < MAX_PAGES) {
-      const res = await fetch(url);
+      const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
       if (!res.ok) {
         return null;
       }
@@ -809,7 +811,7 @@ export async function fetchTopHolders(
   // blockscoutApi already ends with /api/v2
   const url = `${chain.blockscoutApi}/tokens/${address}/holders`;
   try {
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
     if (!res.ok) return [];
     
     const data = await res.json();
@@ -978,7 +980,7 @@ export async function fetchPoolVolume(
       const MAX_PAGES = 3;
 
       while (url && pages < MAX_PAGES) {
-        const res = await fetch(url);
+        const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
         if (!res.ok) break;
 
         const data = (await res.json()) as BlockscoutTokenTransferResponse;
@@ -1023,7 +1025,7 @@ export async function fetchTotalVolume(
 
     while (page <= MAX_PAGES) {
       const url = `${v1Url}?module=account&action=tokentx&address=${V4_MANAGER}&contractaddress=${tokenAddress}&page=${page}&offset=100&sort=asc`;
-      const res = await fetch(url);
+      const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
       if (!res.ok) break;
       const data = await res.json();
       if (data.status !== "1" || !data.result?.length) break;
@@ -1046,7 +1048,7 @@ export async function fetchTotalVolume(
       const results = await Promise.all(
         batch.map(async (hash) => {
           try {
-            const res = await fetch(`${v2Url}/transactions/${hash}/token-transfers`);
+            const res = await fetch(`${v2Url}/transactions/${hash}/token-transfers`, { signal: AbortSignal.timeout(10000) });
             if (!res.ok) return 0n;
             const data = await res.json();
             let txWeth = 0n;
@@ -1077,7 +1079,8 @@ export async function fetchTotalVolume(
 export async function getEthPrice(): Promise<number | null> {
   try {
     const res = await fetch(
-      "https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd"
+      "https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd",
+      { signal: AbortSignal.timeout(10000) }
     );
     if (!res.ok) return null;
     const data = (await res.json()) as { ethereum: { usd: number } };
@@ -1163,7 +1166,7 @@ async function fetchClaimedRewardsForToken(
   try {
     const blockscoutV1 = chain.blockscoutApi?.replace("/v2", "");
     const url = `${blockscoutV1}?module=account&action=tokentx&contractaddress=${tokenAddress}&page=1&offset=1&sort=asc`;
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
     const data = await res.json() as { status: string; result?: any[] };
     if (data.status === "1" && data.result?.[0]?.blockNumber) {
       creationBlock = parseInt(data.result[0].blockNumber);
@@ -1293,7 +1296,7 @@ async function fetchBlockscoutOutgoingToken(
 
   try {
     while (url && pages < MAX_PAGES) {
-      const res = await fetch(url);
+      const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
       if (!res.ok) return null;
 
       const data = (await res.json()) as BlockscoutTokenTransferResponse;
@@ -1597,7 +1600,7 @@ export async function analyzeToken(
 
   // Step 4: Find LP pool for fee filtering & Detect Platform
   let poolAddress: string | null = null;
-  let platform: "clanker" | "wow" | "bankr" | "generic" = "generic";
+  let platform: "clanker" | "wow" | "bankr" | "pons" | "orynth" | "generic" = "generic";
   let subPlatform: string | undefined = undefined;
 
   const abiArray = Array.isArray(source.abi) ? source.abi : [];
@@ -1674,8 +1677,42 @@ export async function analyzeToken(
     } catch {}
   }
 
+  // 4. Launchpad detection on Robinhood Chain (pons first, then Orynth - both
+  // are on-chain lookups that work even when the explorer source fetch failed)
+  let ponsLaunch: PonsLaunch | null = null;
+  let orynthLaunch: OrynthLaunch | null = null;
+  if (chain.chainId === 4663) {
+    try {
+      ponsLaunch = await detectPonsLaunch(address, chain);
+      if (!ponsLaunch) orynthLaunch = await detectOrynthLaunch(address, chain);
+    } catch (err) {
+      console.error(`[Analyzer] Launchpad detection failed for ${address}:`, err);
+    }
+  }
+  if (ponsLaunch) {
+    platform = "pons";
+    subPlatform = ponsLaunch.generation;
+    feeWallets = [{
+      address: ponsLaunch.feeRecipient,
+      label: ponsLaunch.generation === "v2" ? "Pons Creator Fee Recipient" : "Pons Fee Recipient",
+    }];
+    if (ponsLaunch.generation === "v1" && ponsLaunch.v1?.poolAddress) {
+      poolAddress = ponsLaunch.v1.poolAddress;
+    }
+    if (!tokenInfo.deployer && ponsLaunch.deployer) {
+      tokenInfo.deployer = ponsLaunch.deployer;
+    }
+  }
+  if (orynthLaunch) {
+    platform = "orynth";
+    subPlatform = "hook";
+    feeWallets = [{ address: orynthLaunch.feeRecipient, label: "Orynth Pool Creator" }];
+  }
+
   // Fallback to factory discovery if platform-specific discovery failed
-  if (!poolAddress) {
+  // (skipped for Pons: v1 pool comes from the launch record, v2 pools are v4/curve;
+  // and for Orynth: the pool is a UniV4 hook pool, not a UniV3 LP)
+  if (!poolAddress && !ponsLaunch && !orynthLaunch) {
     poolAddress = await findLPPool(address, chain);
   }
 
@@ -1702,6 +1739,28 @@ export async function analyzeToken(
     };
   }
 
+  // Pons launches have protocol-locked liquidity by design
+  if (ponsLaunch && securityRisk) {
+    securityRisk.isLiquidityLocked = true;
+    securityRisk.liquidityLockedPercent = 100;
+    securityRisk.riskFlags.unshift({
+      type: "success" as const,
+      message: ponsLaunch.generation === "v2"
+        ? "Pons launch: liquidity permanently locked by protocol"
+        : "Pons launch: LP position locked in protocol locker",
+    });
+  }
+
+  // Orynth launches lock the launch LP in a per-launch feeLocker
+  if (orynthLaunch && securityRisk) {
+    securityRisk.isLiquidityLocked = true;
+    securityRisk.liquidityLockedPercent = 100;
+    securityRisk.riskFlags.unshift({
+      type: "success" as const,
+      message: "Orynth launch: liquidity permanently locked in fee locker",
+    });
+  }
+
   // Step 6: Calculate fee income
   const ethPrice = await getEthPrice();
   
@@ -1711,8 +1770,12 @@ export async function analyzeToken(
   // Fetch trades and per-token revenue in parallel
   const [tokenTrades, perTokenRevenue, globalRevenue] = await Promise.all([
     fetchTokenTrades(address, chain),
-    calculateCombinedIncome(feeWallets, chain, address, poolAddress, ethPrice, isV4),
-    isV4
+    ponsLaunch
+      ? getPonsFeeIncome(ponsLaunch, address, chain, ethPrice)
+      : orynthLaunch
+        ? getOrynthFeeIncome(orynthLaunch, address, chain, ethPrice)
+        : calculateCombinedIncome(feeWallets, chain, address, poolAddress, ethPrice, isV4),
+    isV4 && !ponsLaunch && !orynthLaunch
       ? calculateCombinedIncome(feeWallets, chain, address, poolAddress, ethPrice, false)
       : Promise.resolve(null),
   ]);

@@ -23,6 +23,7 @@ import { useState } from "react";
 import type { AnalysisResult } from "@/lib/types";
 import { CHAINS } from "@/lib/chains";
 import BubbleMapModal from "./BubbleMapModal";
+import ChainIcon from "./ChainIcon";
 import { ethers } from "ethers";
 
 type ResultsViewProps = {
@@ -142,7 +143,7 @@ export default function ResultsView({ result, onBack }: ResultsViewProps) {
                             </a>
                             {chain && (
                                 <span className="px-2 py-0.5 rounded text-xs bg-black/5 dark:bg-white/5 border border-(--border-subtle)">
-                                    {chain.icon} {chain.name}
+                                    <ChainIcon chain={chain} size={12} /> {chain.name}
                                 </span>
                             )}
                         </div>
@@ -195,14 +196,18 @@ export default function ResultsView({ result, onBack }: ResultsViewProps) {
                                     color: result.platform === "bankr" ? "#3b82f6" : "#22c55e"
                                 }}
                             >
-                                <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: result.platform === "bankr" ? "#3b82f6" : result.platform === "clanker" ? "#22c55e" : "#9ca3af" }}></span>
+                                <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: result.platform === "bankr" ? "#3b82f6" : result.platform === "clanker" ? "#22c55e" : result.platform === "pons" ? "#84cc16" : result.platform === "orynth" ? "#f59e0b" : "#9ca3af" }}></span>
                                 {result.platform === "bankr"
                                     ? `Bankr ${result.subPlatform === "doppler" ? "Doppler" : "Clanker v4"} Optimized`
                                     : result.platform === "clanker" && result.poolAddress?.toLowerCase() === "0x498581ff718922c3f8e6a244956af099b2652b2b"
                                         ? "Clanker v4 Optimized"
                                         : result.platform === "clanker"
                                             ? "Clanker v0 - v3"
-                                            : result.platform}
+                                            : result.platform === "pons"
+                                                ? `Pons ${result.subPlatform === "v2" ? "v2" : "v1"} Optimized`
+                                                : result.platform === "orynth"
+                                                    ? "Orynth Optimized"
+                                                    : result.platform}
                             </span>
                         )}
                     </div>
@@ -305,6 +310,16 @@ export default function ResultsView({ result, onBack }: ResultsViewProps) {
                             <div className="text-left">
                                 <p className="text-xs uppercase tracking-wider mb-1 opacity-60 font-bold">Claimed</p>
                                 <p className="text-2xl font-bold">{formatNumber(activeIncome.totalEth || "0")} {chain?.nativeSymbol}</p>
+                                {activeIncome.claimedTokenAmount && parseFloat(activeIncome.claimedTokenAmount) > 0 && (
+                                    <p className="text-xs font-bold mt-1 opacity-80">
+                                        + {formatNumber(activeIncome.claimedTokenAmount)} ${activeIncome.tokenSymbol}
+                                    </p>
+                                )}
+                                {activeIncome.quoteAsset && parseFloat(activeIncome.quoteAsset.claimed) > 0 && (
+                                    <p className="text-xs font-bold mt-1 opacity-80">
+                                        + {formatNumber(activeIncome.quoteAsset.claimed)} ${activeIncome.quoteAsset.symbol}
+                                    </p>
+                                )}
                             </div>
                             <div className="text-right">
                                 <p className="text-xs uppercase tracking-wider mb-1 opacity-60 font-bold">Unclaimed</p>
@@ -314,6 +329,11 @@ export default function ResultsView({ result, onBack }: ResultsViewProps) {
                                 {activeIncome.unclaimedTokenAmount && parseFloat(activeIncome.unclaimedTokenAmount) > 0 && (
                                     <p className="text-xs font-bold mt-1 opacity-80">
                                         + {formatNumber(activeIncome.unclaimedTokenAmount)} ${activeIncome.tokenSymbol}
+                                    </p>
+                                )}
+                                {activeIncome.quoteAsset && parseFloat(activeIncome.quoteAsset.unclaimed) > 0 && (
+                                    <p className="text-xs font-bold mt-1 opacity-80">
+                                        + {formatNumber(activeIncome.quoteAsset.unclaimed)} ${activeIncome.quoteAsset.symbol}
                                     </p>
                                 )}
                             </div>
@@ -329,7 +349,7 @@ export default function ResultsView({ result, onBack }: ResultsViewProps) {
                             </h3>
                             <div className="space-y-2">
                                 {result.feeWallets.map((wallet, i) => (
-                                    <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-white/5">
+                                    <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5">
                                         <div className="flex items-center gap-3">
                                             <span className="px-2 py-0.5 rounded text-[10px] font-bold border border-black/10 dark:border-white/10">{wallet.label}</span>
                                             <span className="text-sm font-mono opacity-80">{truncateAddress(wallet.address)}</span>
@@ -346,18 +366,18 @@ export default function ResultsView({ result, onBack }: ResultsViewProps) {
                         </div>
                     ) : (
                         <div className="glass-card p-6 text-center text-sm opacity-40">
-                            {result.contractVerified ? "No standard fee wallets detected" : "Contract not verified — unable to detect fee wallets"}
+                            {result.contractVerified ? "No standard fee wallets detected" : "Contract not verified - unable to detect fee wallets"}
                         </div>
                     )}
 
                     {/* Transaction History */}
                     <div className="glass-card p-0 overflow-hidden">
-                        <div className="p-6 border-b border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <div className="p-6 border-b border-black/5 dark:border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
                             <h3 className="text-sm font-bold flex items-center gap-2 opacity-80">
                                 <Clock className="h-4 w-4" />
                                 Transaction History
                             </h3>
-                            <div className="flex p-1 rounded-xl bg-black/10 dark:bg-white/5 border border-white/5">
+                            <div className="flex p-1 rounded-xl bg-black/10 dark:bg-white/5 border border-black/5 dark:border-white/5">
                                 {(["creator", "token", "withdrawals"] as const).map((view) => (
                                     <button
                                         key={view}
@@ -410,7 +430,7 @@ export default function ResultsView({ result, onBack }: ResultsViewProps) {
                                     </table>
                                 </div>
                                 {totalPages > 1 && (
-                                    <div className="p-6 border-t border-white/5 flex items-center justify-between">
+                                    <div className="p-6 border-t border-black/5 dark:border-white/5 flex items-center justify-between">
                                         <p className="text-[10px] opacity-40 uppercase font-black">
                                             Page {currentPage} of {totalPages}
                                         </p>
@@ -418,14 +438,14 @@ export default function ResultsView({ result, onBack }: ResultsViewProps) {
                                             <button
                                                 onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                                                 disabled={currentPage === 1}
-                                                className="p-1.5 rounded-lg border border-white/10 disabled:opacity-20 transition-opacity"
+                                                className="p-1.5 rounded-lg border border-black/10 dark:border-white/10 disabled:opacity-20 transition-opacity"
                                             >
                                                 <ChevronLeft className="h-4 w-4" />
                                             </button>
                                             <button
                                                 onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                                                 disabled={currentPage === totalPages}
-                                                className="p-1.5 rounded-lg border border-white/10 disabled:opacity-20 transition-opacity"
+                                                className="p-1.5 rounded-lg border border-black/10 dark:border-white/10 disabled:opacity-20 transition-opacity"
                                             >
                                                 <ChevronRight className="h-4 w-4" />
                                             </button>

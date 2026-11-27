@@ -6,7 +6,9 @@ import { motion, AnimatePresence } from "framer-motion";
 const ECOSYSTEMS = [
     "Clanker v4",
     "Bankr Doppler",
-    "Bankr Clanker v4"
+    "Bankr Clanker v4",
+    "Pons v1",
+    "Pons v2"
 ];
 
 export default function SupportedPlatforms() {

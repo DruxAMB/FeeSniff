@@ -1,5 +1,5 @@
 /**
- * Profile script — times each step of analyzeToken for a given address.
+ * Profile script - times each step of analyzeToken for a given address.
  * Usage: npx tsx scripts/profile-analysis.ts <token_address>
  */
 import { ethers } from "ethers";
@@ -210,7 +210,7 @@ async function main() {
 
   // 5c: Volume
   if (isV4) {
-    const volResult = await time("fetchTotalVolume (V4 — tokentx pagination + per-tx WETH lookup)", async () => {
+    const volResult = await time("fetchTotalVolume (V4 - tokentx pagination + per-tx WETH lookup)", async () => {
       let allResults: any[] = [];
       let page = 1;
       const MAX_PAGES = 50;
@@ -224,7 +224,7 @@ async function main() {
         const pageTime = ((Date.now() - pageStart) / 1000).toFixed(2);
         
         if (data.status !== "1" || !data.result?.length) {
-          console.log(`      Page ${page}: 0 results (${pageTime}s) — DONE`);
+          console.log(`      Page ${page}: 0 results (${pageTime}s) - DONE`);
           break;
         }
         console.log(`      Page ${page}: ${data.result.length} results (${pageTime}s)`);
