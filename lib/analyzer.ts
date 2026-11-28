@@ -11,7 +11,7 @@ import type {
   HolderInfo,
 } from "./types";
 import { getChain, ETHERSCAN_V2_API } from "./chains";
-import { detectPonsLaunch, getPonsFeeIncome, PonsLaunch } from "./pons";
+import { detectPonsLaunch, getPonsFeeIncome, getLaunchTimestamp, PonsLaunch } from "./pons";
 import { detectOrynthLaunch, getOrynthFeeIncome, OrynthLaunch } from "./orynth";
 
 // ─── Common fee-related getter names ────────────────────────
@@ -837,6 +837,22 @@ export async function fetchTopHolders(
     });
   } catch {
     return [];
+  }
+}
+
+export async function fetchHoldersCount(
+  address: string,
+  chain: ChainConfig
+): Promise<number | null> {
+  const url = `${chain.blockscoutApi}/tokens/${address}`;
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const n = parseInt(data.holders_count ?? data.holders, 10);
+    return isNaN(n) ? null : n;
+  } catch {
+    return null;
   }
 }
 
@@ -1696,6 +1712,9 @@ export async function analyzeToken(
       address: ponsLaunch.feeRecipient,
       label: ponsLaunch.generation === "v2" ? "Pons Creator Fee Recipient" : "Pons Fee Recipient",
     }];
+    if (ponsLaunch.deployer.toLowerCase() !== ponsLaunch.feeRecipient.toLowerCase()) {
+      feeWallets.push({ address: ponsLaunch.deployer, label: "Creator" });
+    }
     if (ponsLaunch.generation === "v1" && ponsLaunch.v1?.poolAddress) {
       poolAddress = ponsLaunch.v1.poolAddress;
     }
@@ -1708,6 +1727,18 @@ export async function analyzeToken(
     subPlatform = "hook";
     feeWallets = [{ address: orynthLaunch.feeRecipient, label: "Orynth Pool Creator" }];
   }
+
+  // Effective creator take per trade: protocol's 1% trade fee share, plus any
+  // creator tax (v2) or the v1 pool fee share. Orynth is a flat 1% (2% hook, 50/50).
+  let creatorTakePct: number | undefined;
+  if (ponsLaunch?.generation === "v2" && ponsLaunch.v2) {
+    creatorTakePct = (1 - ponsLaunch.v2.protocolFeeShareBps / 10_000) + ponsLaunch.v2.creatorTaxBps / 100;
+  } else if (ponsLaunch?.generation === "v1" && ponsLaunch.v1) {
+    creatorTakePct = (ponsLaunch.v1.poolFee / 10_000) * (1 - Number(ponsLaunch.v1.protocolSharePercent) / 100);
+  } else if (orynthLaunch) {
+    creatorTakePct = 1;
+  }
+  const creatorAddress = ponsLaunch?.deployer || orynthLaunch?.feeRecipient || tokenInfo.deployer || undefined;
 
   // Fallback to factory discovery if platform-specific discovery failed
   // (skipped for Pons: v1 pool comes from the launch record, v2 pools are v4/curve;
@@ -1768,7 +1799,7 @@ export async function analyzeToken(
   const isV4 = poolAddress?.toLowerCase() === V4_MANAGER.toLowerCase();
   
   // Fetch trades and per-token revenue in parallel
-  const [tokenTrades, perTokenRevenue, globalRevenue] = await Promise.all([
+  const [tokenTrades, perTokenRevenue, globalRevenue, holdersCount, launchTs] = await Promise.all([
     fetchTokenTrades(address, chain),
     ponsLaunch
       ? getPonsFeeIncome(ponsLaunch, address, chain, ethPrice)
@@ -1778,7 +1809,12 @@ export async function analyzeToken(
     isV4 && !ponsLaunch && !orynthLaunch
       ? calculateCombinedIncome(feeWallets, chain, address, poolAddress, ethPrice, false)
       : Promise.resolve(null),
+    fetchHoldersCount(address, chain),
+    ponsLaunch && !tokenInfo.deployedAt ? getLaunchTimestamp(ponsLaunch, address, chain) : Promise.resolve(null),
   ]);
+  if (launchTs && !tokenInfo.deployedAt) {
+    tokenInfo.deployedAt = new Date(launchTs * 1000).toISOString();
+  }
 
   return {
     token: tokenInfo,
@@ -1796,5 +1832,8 @@ export async function analyzeToken(
     contractVerified: source.verified,
     contractAddress: address,
     securityRisk,
+    creatorAddress,
+    holdersCount: holdersCount ?? undefined,
+    creatorTakePct,
   };
 }

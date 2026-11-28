@@ -18,10 +18,12 @@ import {
     Lock,
     Unlock,
     Activity,
+    Download,
 } from "lucide-react";
 import { useState } from "react";
 import type { AnalysisResult } from "@/lib/types";
 import { CHAINS } from "@/lib/chains";
+import { downloadShareCard } from "@/lib/shareCard";
 import BubbleMapModal from "./BubbleMapModal";
 import ChainIcon from "./ChainIcon";
 import { ethers } from "ethers";
@@ -147,6 +149,19 @@ export default function ResultsView({ result, onBack }: ResultsViewProps) {
                                 </span>
                             )}
                         </div>
+                        {(result.token.deployedAt || result.holdersCount != null || result.creatorTakePct != null) && (
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 text-[10px] font-bold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
+                                {result.token.deployedAt && (
+                                    <span>Launched {new Date(result.token.deployedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
+                                )}
+                                {result.holdersCount != null && (
+                                    <span>{result.holdersCount.toLocaleString()} holders</span>
+                                )}
+                                {result.creatorTakePct != null && (
+                                    <span>creator takes ~{result.creatorTakePct.toFixed(2).replace(/\.?0+$/, "")}% / trade</span>
+                                )}
+                            </div>
+                        )}
                     </div>
 
                     <div className="flex flex-col items-end gap-2">
@@ -164,6 +179,18 @@ export default function ResultsView({ result, onBack }: ResultsViewProps) {
                                 <ArrowRightLeft className="h-3.5 w-3.5" />
                                 Trade
                             </a>
+                            <button
+                                onClick={() => downloadShareCard(result, chain)}
+                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all hover:scale-105 active:scale-95 border border-(--border-subtle)"
+                                style={{
+                                    background: "var(--bg-secondary)",
+                                    color: "var(--text-primary)",
+                                }}
+                                title="Download share card"
+                            >
+                                <Download className="h-3.5 w-3.5" />
+                                Image
+                            </button>
                             {["base", "ethereum", "bsc", "arbitrum", "polygon", "avalanche"].includes(chain?.id || "") && (
                                 <button
                                     onClick={() => setIsBubbleMapOpen(true)}
@@ -310,6 +337,11 @@ export default function ResultsView({ result, onBack }: ResultsViewProps) {
                             <div className="text-left">
                                 <p className="text-xs uppercase tracking-wider mb-1 opacity-60 font-bold">Claimed</p>
                                 <p className="text-2xl font-bold">{formatNumber(activeIncome.totalEth || "0")} {chain?.nativeSymbol}</p>
+                                {activeIncome.txCount > 0 && (
+                                    <p className="text-[10px] font-bold mt-0.5 opacity-50">
+                                        {activeIncome.txCount} {["pons", "orynth"].includes(result.platform || "") ? "claims" : "txs"}
+                                    </p>
+                                )}
                                 {activeIncome.claimedTokenAmount && parseFloat(activeIncome.claimedTokenAmount) > 0 && (
                                     <p className="text-xs font-bold mt-1 opacity-80">
                                         + {formatNumber(activeIncome.claimedTokenAmount)} ${activeIncome.tokenSymbol}

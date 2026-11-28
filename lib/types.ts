@@ -80,6 +80,9 @@ export type AnalysisResult = {
   platform?: "clanker" | "wow" | "bankr" | "pons" | "orynth" | "generic";
   subPlatform?: string;
   securityRisk?: SecurityRisk;
+  creatorAddress?: string;
+  holdersCount?: number;
+  creatorTakePct?: number;
 };
 
 export type SecurityRisk = {

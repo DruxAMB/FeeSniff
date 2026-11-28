@@ -119,6 +119,7 @@ export interface PonsLaunch {
     positionId: bigint;
     isToken0: boolean;
     protocolSharePercent: bigint;
+    poolFee: number;
     scanFrom: number;
   };
 }
@@ -247,6 +248,7 @@ export async function detectPonsLaunch(tokenAddress: string, chain: ChainConfig)
           positionId: r.positionId,
           isToken0: r.isToken0,
           protocolSharePercent: share,
+          poolFee: Number(r.poolFee),
           scanFrom: s.indexFrom,
         },
       };
@@ -258,6 +260,47 @@ export async function detectPonsLaunch(tokenAddress: string, chain: ChainConfig)
 
 function emptyIncome(): FeeIncome {
   return { totalEth: "0", totalUsd: null, unclaimedEth: "0", unclaimedUsd: null, txCount: 0, recentTxs: [] };
+}
+
+const TOKEN_LAUNCHED_V2 = "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607"; // TokenLaunched(token, curve, deployer, pairToken, launchConfigId, graduationThreshold)
+
+// Launch timestamp: v2 emits TokenLaunched on the factory; v1's launch is the
+// locked LP position mint, so the position NFT's first Transfer is the launch.
+export async function getLaunchTimestamp(
+  launch: PonsLaunch,
+  tokenAddress: string,
+  chain: ChainConfig
+): Promise<number | null> {
+  const provider = new ethers.JsonRpcProvider(chain.rpcUrl);
+  const currentBlock = await provider.getBlockNumber();
+  try {
+    let logs: ethers.Log[] = [];
+    if (launch.generation === "v2" && launch.v2) {
+      const stack = PONS_V2_STACKS[launch.v2.stackIndex];
+      const factoryAddr = launch.v2.migrationFactory ?? stack.factory;
+      logs = await scanLogsChunked(
+        provider,
+        { address: factoryAddr, topics: [TOKEN_LAUNCHED_V2, ethers.zeroPadValue(tokenAddress.toLowerCase(), 32)] },
+        stack.deployBlock,
+        currentBlock
+      );
+    } else if (launch.v1) {
+      logs = await scanLogsChunked(
+        provider,
+        {
+          address: launch.v1.positionManager,
+          topics: [TRANSFER_TOPIC, null, null, ethers.zeroPadValue(ethers.toBeHex(launch.v1.positionId), 32)],
+        },
+        launch.v1.scanFrom,
+        currentBlock
+      );
+    }
+    if (!logs.length) return null;
+    const tsMap = await blockTimestamps(provider, [logs[0].blockNumber]);
+    return tsMap.get(logs[0].blockNumber) ?? null;
+  } catch {
+    return null;
+  }
 }
 
 async function erc20Meta(provider: ethers.JsonRpcProvider, addr: string): Promise<{ symbol: string; decimals: number }> {
