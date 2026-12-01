@@ -16,12 +16,19 @@ const ROBINHOOD_CHAIN_ID = 4663;
 
 export function clientToSigner(client: Client<Transport, Chain, Account>) {
   const { account, chain, transport } = client;
-  const network = {
-    chainId: chain.id,
-    name: chain.name,
-    ensAddress: chain.contracts?.ensRegistry?.address,
-  };
-  const provider = new BrowserProvider(transport, network);
+  // chain is undefined when the wallet is on a network not registered in the
+  // wagmi config. "any" lets the provider resolve the network dynamically and
+  // keeps the signer valid across chain switches.
+  const provider = new BrowserProvider(
+    transport,
+    chain
+      ? {
+          chainId: chain.id,
+          name: chain.name,
+          ensAddress: chain.contracts?.ensRegistry?.address,
+        }
+      : "any"
+  );
   const signer = new JsonRpcSigner(provider, account.address);
   return signer;
 }

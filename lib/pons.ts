@@ -7,7 +7,15 @@ import { ethers } from "ethers";
 import { ChainConfig, FeeIncome, FeeTransaction } from "./types";
 
 // v2 stacks: factory -> hook + escrow that belong together (docs.ponsfamily.com/developers/contracts)
-const PONS_V2_STACKS = [
+interface PonsV2Stack {
+  factory: string;
+  hook: string;
+  escrow: string;
+  deployBlock: number;
+  launchTopic?: string; // defaults to TOKEN_LAUNCHED_V2; newer stacks emit their own event
+}
+
+const PONS_V2_STACKS: PonsV2Stack[] = [
   {
     factory: "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
     hook: "0xE5e702641Ea86F4ae6cC3cDaeD2B886f976Be044",
@@ -25,6 +33,15 @@ const PONS_V2_STACKS = [
     hook: "0x8E397FA55822437BCA19cEBfe5aF9B23B09D2044",
     escrow: "0xB4aB0E615F13859fb612f4163d48D3aFE6bFAC78",
     deployBlock: 8_600_000,
+  },
+  {
+    // PonsV2LaunchDeployer stack (Dec 2026): direct v4-pool launches, no curve phase.
+    // Shares Orynth's PoolManager; hook = PonsV2MemeHook, escrow = PonsV2FeeEscrow.
+    factory: "0x134216dE473810945cD63d6c874e7a5c42E64ced",
+    hook: "0xB496109611aAFb4F4B3792fff19F7bc80e5D65Cc",
+    escrow: "0xBb7CfC31ce0f041D8C63C6A21d8C1076e29EE95C",
+    deployBlock: 127_500_000,
+    launchTopic: "0x85233385d7c2d337976a76494ae7c60c53442ad0843d53bbbcbe028bdc35c851",
   },
 ];
 
@@ -280,7 +297,7 @@ export async function getLaunchTimestamp(
       const factoryAddr = launch.v2.migrationFactory ?? stack.factory;
       logs = await scanLogsChunked(
         provider,
-        { address: factoryAddr, topics: [TOKEN_LAUNCHED_V2, ethers.zeroPadValue(tokenAddress.toLowerCase(), 32)] },
+        { address: factoryAddr, topics: [stack.launchTopic ?? TOKEN_LAUNCHED_V2, ethers.zeroPadValue(tokenAddress.toLowerCase(), 32)] },
         stack.deployBlock,
         currentBlock
       );
@@ -378,7 +395,7 @@ async function getV2Income(launch: PonsLaunch, tokenAddress: string, chain: Chai
   // protocol, the creator tax is 100% the creator's.
   let pendingQuote = 0n;
   let pendingToken = 0n;
-  if (v2.phase === 0 || v2.phase === 1) {
+  if ((v2.phase === 0 || v2.phase === 1) && v2.curve !== ethers.ZeroAddress) {
     // Still on the bonding curve: fees accrue in the quote asset
     try {
       const curve = new ethers.Contract(v2.curve, CURVE_ABI, provider);

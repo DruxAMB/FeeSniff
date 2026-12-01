@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 
-const CA = "0x1e59A76e58E07e988d97aa7d89Eb15dc4BF18b07";
-const CHAIN_ID = "base";
+const CA = "0xc672b8804dd295d32b18400328616f231fb23a28"; // $SNIFF on Robinhood Chain
+const CHAIN_ID = "robinhood";
+const BUY_LINK = "https://ponsfamily.com/profile/sniff";
 
 export async function GET() {
     try {
@@ -16,9 +17,9 @@ export async function GET() {
 
             if (attr) {
                 return NextResponse.json({
-                    symbol: `$${attr.symbol?.toUpperCase() || "NOSEY"}`,
+                    symbol: `$${attr.symbol?.toUpperCase() || "SNIFF"}`,
                     marketCap: formatMarketCap(parseFloat(attr.fdv_usd || "0")),
-                    buyLink: `https://app.uniswap.org/swap?outputCurrency=${CA}&chain=base`,
+                    buyLink: BUY_LINK,
                     contract: CA
                 });
             }
@@ -26,9 +27,9 @@ export async function GET() {
 
         // Fallback for API failure
         return NextResponse.json({
-            symbol: "$NOSEY",
+            symbol: "$SNIFF",
             marketCap: "...",
-            buyLink: `https://app.uniswap.org/swap?outputCurrency=${CA}&chain=base`,
+            buyLink: BUY_LINK,
             contract: CA
         });
     } catch (error) {

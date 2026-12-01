@@ -75,9 +75,9 @@ export default function TokenomicsPage() {
             Rather than pretend that never happened, we're starting clean on Robinhood Chain.
           </p>
           <p>
-            On pons, the entire supply enters the market through the launch. There is no pre-minted
-            team allocation and no private sale. What the team holds is what it buys at launch,
-            like everyone else. The legacy Base token is just that. Legacy.
+            On pons, the entire supply enters the market through the launch, paired with ETH.
+            There is no pre-minted team allocation and no private sale. What the team holds is
+            what it buys at launch, like everyone else. The legacy Base token is just that. Legacy.
           </p>
         </div>
       </Card>
@@ -91,7 +91,7 @@ export default function TokenomicsPage() {
           </div>
           <div className="flex justify-between items-center py-2 border-b" style={{ borderColor: "var(--border-subtle)" }}>
             <span>Creator tax</span>
-            <span className="font-bold" style={{ color: "var(--text-primary)" }}>1.98%</span>
+            <span className="font-bold" style={{ color: "var(--text-primary)" }}>3.6%</span>
           </div>
           <div className="flex justify-between items-center py-2 border-b" style={{ borderColor: "var(--border-subtle)" }}>
             <span>Creator share of trade fee</span>
@@ -102,8 +102,9 @@ export default function TokenomicsPage() {
             <span className="font-bold" style={{ color: "var(--text-primary)" }}>30%</span>
           </div>
           <p className="pt-1 text-[10px]" style={{ color: "var(--text-muted)" }}>
-            Trades pay the 1% protocol fee plus the 1.98% creator tax. All of the creator tax goes
+            Trades pay the 1% protocol fee plus the 3.6% creator tax. All of the creator tax goes
             to the team; the trade fee splits 70/30 between the team and the pons protocol.
+            Creator earnings are paid in ETH, the pair asset.
           </p>
           <p className="pt-2">
             A share of creator fee earnings is used to buy $SNIFF back from the market. It's a
@@ -158,8 +159,17 @@ export default function TokenomicsPage() {
           </div>
           <div>
             <p className="text-[10px] uppercase tracking-widest font-black mb-1" style={{ color: "var(--text-muted)" }}>New $SNIFF (Robinhood Chain)</p>
-            <p style={{ color: "var(--text-muted)" }}>
-              Announced at launch. The real token launches only from our official pons profile{" "}
+            <a
+              href="https://robinhoodchain.blockscout.com/token/0xc672b8804dd295d32b18400328616f231fb23a28"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono break-all underline underline-offset-2"
+              style={{ color: "var(--text-primary)" }}
+            >
+              0xc672b8804dd295d32b18400328616f231fb23a28
+            </a>
+            <p className="mt-2" style={{ color: "var(--text-muted)" }}>
+              Launched on pons from our official profile{" "}
               <a
                 href="https://ponsfamily.com/profile/sniff"
                 target="_blank"

@@ -11,7 +11,7 @@ interface TokenData {
 
 export default function TokenMarquee() {
     const [tokenData, setTokenData] = useState<TokenData>({
-        symbol: "$NOSEY",
+        symbol: "$SNIFF",
         marketCap: "..."
     });
 
@@ -21,7 +21,7 @@ export default function TokenMarquee() {
                 const res = await fetch("/api/token");
                 const data = await res.json();
                 setTokenData({
-                    symbol: data.symbol || "$NOSEY",
+                    symbol: data.symbol || "$SNIFF",
                     marketCap: data.marketCap || "..."
                 });
             } catch (error) {
@@ -47,7 +47,7 @@ export default function TokenMarquee() {
             </span>
 
             <span className="flex items-center gap-2">
-                <span style={{ color: "var(--text-muted)" }} className="opacity-60">coming to</span>
+                <span style={{ color: "var(--text-muted)" }} className="opacity-60">live on</span>
                 <Image
                     src="/chains/robinhood.svg"
                     alt="Robinhood"

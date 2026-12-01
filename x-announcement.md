@@ -44,7 +44,7 @@ tokenSniff now supports Robinhood Chain. Any launch on pons (v1 and v2) or Orynt
 
 $SNIFF relaunches on Robinhood Chain via pons. The only official source is our pons profile, @sniff. Anything launched elsewhere is fake.
 
-The mechanics are simple because pons forces them to be. One billion supply, 100 percent entering the market at launch, no pre-minted team allocation, liquidity locked in the protocol, paired with USDG. What the team holds is what the team buys at launch, like everyone else.
+The mechanics are simple because pons forces them to be. One billion supply, 100 percent entering the market at launch, no pre-minted team allocation, liquidity locked in the protocol, paired with ETH. What the team holds is what the team buys at launch, like everyone else.
 
 ## The airdrop for old holders
 
@@ -83,7 +83,26 @@ Notes:
 >
 > new home: pons.family. new tools: sniff any pons launch's creator earnings.
 >
-> CA: [pin it]
+> CA: 0xc672b8804dd295d32b18400328616f231fb23a28
+
+## Post 4. Launch day - token live + product pitch (post AT launch, then pin)
+
+> $SNIFF is live on Robinhood Chain.
+>
+> tokensniff sniffs any launch and shows what the creator actually earned in fees. claimed vs unclaimed, straight from on-chain data. paste a CA, get the numbers.
+>
+> today we are the ones getting sniffed. launched on pons from our official profile @sniff, ETH paired, liquidity locked by the protocol, no team mint. what we hold is what we bought, like everyone else.
+>
+> old holders: your claim window is open. 9 weeks, then it's gone. tokensniff.fun/claim
+>
+> CA: 0xc672b8804dd295d32b18400328616f231fb23a28
+
+Notes:
+- Attach the launch video if it is ready, else the share-card image from a $SNIFF sniff
+- The second line carries the product pitch for people who never heard of tokenSniff
+- "we are the ones getting sniffed" turns the product's premise into the launch story
+- Only @sniff on pons is real. say it again in replies when fakes appear
+- Pin this post once it is out. it is the product explainer and the launch post in one
 
 ## Template. "We sniffed $TOKEN" posts (Gloam recap style)
 
@@ -108,6 +127,86 @@ Notes:
 - So-far line = the receipts. never skip it
 - Closer line is fixed. repetition builds the brand
 - Pair with the results-card screenshot, always real numbers. never a stat the tool did not produce
+
+## Post-launch comms playbook
+
+Cadence modeled on what works on this chain (Gloam rituals, SCRAPT transparency,
+Upoch interaction, HEY receipts). Product first, token rides the cashtag.
+
+### Pinned post
+
+Once the launch video exists, pin it. Until then pin Post 3 (airdrop live).
+Product explainer first, token second.
+
+### Ritual 1. "we sniffed $TOKEN" - 2-3x per week
+
+Use the template above. Pick the biggest pons/orynth launches by volume.
+Every post: share-card image + tag the project. Each post advertises the tool
+and gives that community a reason to engage. $SNIFF rides the cashtag.
+
+### Ritual 2. weekly buyback log (the tokenomics promise, in public)
+
+> week {n} buyback:
+>
+> {x} {asset} earned in creator fees
+>
+> {y} {asset} spent buying back $SNIFF
+>
+> {tx link or note}
+>
+> posted every week, same day.
+
+Notes:
+- Numbers only, no adjectives. Gloam's log works because it is boring and true
+- If a week has no buyback, say so. skipping silently reads worse than "skipped"
+
+### Ritual 3. claim progress - weekly until the window closes
+
+> claim check: {n}/66 wallets claimed - {pct}% of the pool distributed
+>
+> {weeks} weeks left. unclaimed goes back to the community treasury after.
+>
+> old $SNIFF holder? check: tokensniff.fun/claim
+
+### Filler. interaction posts (Upoch style) - 1-2x per week
+
+Scenario questions that make people pick a side and come back:
+
+> this creator has {x} ETH sitting unclaimed.
+> claim it or let it sit?
+>
+> A - claim, it's yours
+> B - let it sit, who cares
+>
+> reply with your letter. results tomorrow.
+
+Notes:
+- Always post the results the next day. the return visit is the point
+- Other prompts: "guess which launch earned the most this week", "which wallet age wins more, early or loyal"
+
+### Milestone recap (Gloam style) - every 2-3 weeks
+
+> {n} weeks since $SNIFF relaunched on Robinhood Chain. here's what that looks like.
+>
+> ➔ Claims: {n}/66 old holders claimed, {pct}% of pool out
+>
+> ➔ Tool: {n} tokens sniffed on Robinhood, {n} pons + {n} orynth
+>
+> ➔ Fees: {x} {asset} earned by creators we tracked
+>
+> ➔ Buybacks: {y} {asset} back into $SNIFF
+>
+> So far: {one honest sentence about what went well and what did not}.
+>
+> next: {one concrete thing}. paste any CA. see the money.
+
+### Housekeeping at launch
+
+- [ ] CA in the bio (Upoch pattern)
+- [ ] $SNIFF cashtag in every post
+- [ ] Closer stays "paste any CA. see the money." repetition is the brand
+- [ ] Tag the projects you sniff. their communities are your distribution
+- [ ] Reply to people who sniff tokens. answering is the cheapest engagement
 
 ## Also do first (before any post)
 
