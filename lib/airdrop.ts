@@ -5,7 +5,7 @@ export const ROBINHOOD_CHAIN_ID = 4663;
 export const ROBINHOOD_RPC = "https://rpc.mainnet.chain.robinhood.com";
 
 // ─── Airdrop Claim Contract (set after deploy on Robinhood) ──
-export const AIRDROP_CONTRACT = "0x0000000000000000000000000000000000000000"; // TODO: deploy address
+export const AIRDROP_CONTRACT = "0xDCB0F5C4304491C2f8B43451731f8fF1580f3678";
 
 export const AIRDROP_ABI = [
   "function claim(uint256 index, address account, uint256 amount, bytes32[] proof) external",
