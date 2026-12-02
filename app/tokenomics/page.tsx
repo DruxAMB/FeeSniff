@@ -54,7 +54,7 @@ export default function TokenomicsPage() {
       {/* Stat cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full mb-8">
         {[
-          { label: "Supply", value: "1,000,000,000", sub: "fixed, no mint" },
+          { label: "Supply", value: "997,500,000", sub: "2.5M burned, no mint" },
           { label: "Chain", value: "Robinhood", sub: "chain id 4663" },
           { label: "Liquidity", value: "Locked", sub: "in the protocol" },
           { label: "Team mint", value: "None", sub: "100% to market" },
@@ -78,6 +78,15 @@ export default function TokenomicsPage() {
             On pons, the entire supply enters the market through the launch, paired with ETH.
             There is no pre-minted team allocation and no private sale. What the team holds is
             what it buys at launch, like everyone else. The legacy Base token is just that. Legacy.
+          </p>
+          <div className="flex justify-between items-center py-2 border-t" style={{ borderColor: "var(--border-subtle)" }}>
+            <span>Team wallet burned to date</span>
+            <span className="font-bold" style={{ color: "var(--text-primary)" }}>2,500,000 $SNIFF</span>
+          </div>
+          <p className="text-[10px]" style={{ color: "var(--text-muted)" }}>
+            Burned on chain from tokens the team bought at launch, in numbered rounds at random
+            times. Each round is posted with its transaction link. The tally above updates after
+            every round.
           </p>
         </div>
       </Card>
