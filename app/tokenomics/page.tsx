@@ -14,6 +14,11 @@ const TIERS = [
   { range: "51+", share: "8.8%" },
 ];
 
+// Each burn round: amount burned + its on-chain transaction. Newest last.
+const BURNS = [
+  { n: 1, amount: "2,500,000", tx: "0xb67aa6856ffa56d97e092911e862e5b337c3eb8bc6d335d6f7c4457130c79bd4" },
+];
+
 function Card({ title, children, className = "" }: { title?: string; children: React.ReactNode; className?: string }) {
   return (
     <div className={`glass-card p-6 ${className}`}>
@@ -83,9 +88,25 @@ export default function TokenomicsPage() {
             <span>Team wallet burned to date</span>
             <span className="font-bold" style={{ color: "var(--text-primary)" }}>2,500,000 $SNIFF</span>
           </div>
+          <div className="space-y-1">
+            {BURNS.map((b) => (
+              <div key={b.n} className="flex justify-between items-center text-[10px] font-mono">
+                <span style={{ color: "var(--text-muted)" }}>Burn No. {b.n}</span>
+                <a
+                  href={`https://robinhoodchain.blockscout.com/tx/${b.tx}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  {b.amount} · {b.tx.slice(0, 10)}...{b.tx.slice(-6)}
+                </a>
+              </div>
+            ))}
+          </div>
           <p className="text-[10px]" style={{ color: "var(--text-muted)" }}>
             Burned on chain from tokens the team bought at launch, in numbered rounds at random
-            times. Each round is posted with its transaction link. The tally above updates after
+            times. Each round links to its on-chain transaction above. The tally updates after
             every round.
           </p>
         </div>
