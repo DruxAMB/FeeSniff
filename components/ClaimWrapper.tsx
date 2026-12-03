@@ -8,7 +8,7 @@ import { GiftIcon } from "lucide-react";
 
 export default function ClaimWrapper() {
     const [isOpen, setIsOpen] = useState(false);
-    const { address, isConnected, isOnBase } = useWallet();
+    const { address, isConnected, isOnRobinhood } = useWallet();
     const hasAutoOpened = useRef(false);
 
     // ─── Auto-open Logic ────────────────────────────────────
@@ -17,7 +17,7 @@ export default function ClaimWrapper() {
 
         const checkClaimStatus = async () => {
             // Only check if they are fully connected and we haven't popped it yet
-            if (!isConnected || !isOnBase || !address || hasAutoOpened.current) return;
+            if (!isConnected || !isOnRobinhood || !address || hasAutoOpened.current) return;
 
             try {
                 const contract = getClaimContractReadOnly();
@@ -45,7 +45,7 @@ export default function ClaimWrapper() {
             isMounted = false;
             clearTimeout(timer);
         };
-    }, [address, isConnected, isOnBase]);
+    }, [address, isConnected, isOnRobinhood]);
 
     return (
         <>

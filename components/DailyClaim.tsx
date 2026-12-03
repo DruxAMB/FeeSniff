@@ -57,11 +57,11 @@ export default function ClaimModal({
     const {
         address,
         isConnected,
-        isOnBase,
+        isOnRobinhood,
         signer,
         connect,
         isConnecting,
-        switchToBase,
+        switchToRobinhood,
     } = useWallet();
 
     const [claimState, setClaimState] = useState<ClaimState | null>(null);
@@ -250,7 +250,7 @@ export default function ClaimModal({
     };
 
     const shareToX = () => {
-        const text = encodeURIComponent(`I just claimed my free daily $SNIFF tokens!👃🏽\n\nSee how much token creators earn @tokensniff tokensniff.druxamb.dev`);
+        const text = encodeURIComponent(`I just claimed my free daily $SNIFF tokens!👃🏽\n\nSee how much token creators earn @tokensniff tokensniff.fun`);
         window.open(`https://x.com/intent/tweet?text=${text}`, "_blank");
     };
 
@@ -492,12 +492,12 @@ export default function ClaimModal({
                                     >
                                         {isConnecting ? "Connecting..." : "Connect Wallet"}
                                     </button>
-                                ) : !isOnBase ? (
+                                ) : !isOnRobinhood ? (
                                     <button
-                                        onClick={switchToBase}
+                                        onClick={switchToRobinhood}
                                         className="w-full max-w-[200px] mx-auto py-3.5 rounded-xl font-semibold text-white block transition-opacity hover:opacity-90 bg-red-500 cursor-pointer"
                                     >
-                                        Switch to Base
+                                        Switch to Robinhood
                                     </button>
                                 ) : claimState?.isPaused ? (
                                     <button disabled className="w-full max-w-[200px] mx-auto py-3.5 rounded-xl font-semibold text-white block bg-gray-400 opacity-50 cursor-not-allowed">

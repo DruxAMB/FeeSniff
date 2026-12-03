@@ -1,11 +1,11 @@
 import { ethers } from "ethers";
 
 // ─── Contract Address ───────────────────────────────────────
-// Deployed UUPS Proxy Address
-export const CLAIM_CONTRACT_ADDRESS = "0x219a8dDAf088a936eB580cc492ae755e433b3824";
+// SniffDailyClaimV2 on Robinhood Chain (non-upgradeable)
+export const CLAIM_CONTRACT_ADDRESS = "0x62219B1446B8173fC1fD33f3EB4E53e21b8ECEb9";
 
 // ─── $SNIFF Token ───────────────────────────────────────────
-export const SNIFF_TOKEN_ADDRESS = "0x1e59A76e58E07e988d97aa7d89Eb15dc4BF18b07";
+export const SNIFF_TOKEN_ADDRESS = "0xc672b8804dd295d32b18400328616f231fb23a28";
 export const SNIFF_DECIMALS = 18;
 
 // ─── Contract ABI (minimal - only functions used by frontend) ─
@@ -47,13 +47,13 @@ export const SNIFF_TOKEN_ABI = [
 
 // ─── Helpers ────────────────────────────────────────────────
 
-const BASE_RPC = "https://base.publicnode.com";
+const ROBINHOOD_RPC = "https://rpc.mainnet.chain.robinhood.com";
 
 /**
  * Get a read-only contract instance (for view calls without a connected wallet)
  */
 export function getClaimContractReadOnly() {
-  const provider = new ethers.JsonRpcProvider(BASE_RPC);
+  const provider = new ethers.JsonRpcProvider(ROBINHOOD_RPC);
   return new ethers.Contract(CLAIM_CONTRACT_ADDRESS, CLAIM_CONTRACT_ABI, provider);
 }
 
