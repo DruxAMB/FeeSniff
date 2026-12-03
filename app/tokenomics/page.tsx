@@ -151,9 +151,14 @@ export default function TokenomicsPage() {
             Everyone who held $SNIFF on Base when the snapshot was taken can claim new $SNIFF on
             Robinhood Chain. <span className="font-semibold" style={{ color: "var(--text-primary)" }}>66 wallets</span>, split
             into tiers by how early you were. The allocation is funded by the team, not the
-            supply. You have <span className="font-semibold" style={{ color: "var(--text-primary)" }}>9 weeks</span> to claim;
+            supply. The claim window closes <span className="font-semibold" style={{ color: "var(--text-primary)" }}>Feb 3, 2027</span>;
             whatever is unclaimed goes back to the community treasury.
           </p>
+
+          <div className="flex justify-between items-center py-2 border-y" style={{ borderColor: "var(--border-subtle)" }}>
+            <span>Airdrop pool (funded on chain)</span>
+            <span className="font-bold" style={{ color: "var(--text-primary)" }}>3,000,000 $SNIFF</span>
+          </div>
 
           <div className="rounded-xl border overflow-hidden" style={{ borderColor: "var(--border-subtle)" }}>
             <div className="grid grid-cols-2 text-[10px] uppercase tracking-widest font-black px-4 py-2" style={{ color: "var(--text-muted)", background: "var(--bg-secondary)" }}>
@@ -210,6 +215,22 @@ export default function TokenomicsPage() {
                 @sniff
               </a>
               . Anything not launched from @sniff is fake.
+            </p>
+          </div>
+          <div>
+            <p className="text-[10px] uppercase tracking-widest font-black mb-1" style={{ color: "var(--text-muted)" }}>Airdrop claim (Robinhood Chain)</p>
+            <a
+              href="https://robinhoodchain.blockscout.com/address/0xDCB0F5C4304491C2f8B43451731f8fF1580f3678"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono break-all underline underline-offset-2"
+              style={{ color: "var(--text-primary)" }}
+            >
+              0xDCB0F5C4304491C2f8B43451731f8fF1580f3678
+            </a>
+            <p className="mt-2" style={{ color: "var(--text-muted)" }}>
+              Holds the funded 3,000,000 $SNIFF pool. Claims verify a merkle proof on chain and
+              close Feb 3, 2027; unclaimed tokens sweep back to the treasury after that.
             </p>
           </div>
         </div>
