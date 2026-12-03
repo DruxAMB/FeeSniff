@@ -62,6 +62,7 @@ export default function ClaimModal({
         connect,
         isConnecting,
         switchToRobinhood,
+        openAccountModal,
     } = useWallet();
 
     const [claimState, setClaimState] = useState<ClaimState | null>(null);
@@ -527,6 +528,16 @@ export default function ClaimModal({
                                             {formatCountdown(claimState?.timeLeft || 0)}
                                         </button>
                                     </div>
+                                )}
+
+                                {isConnected && address && (
+                                    <button
+                                        onClick={openAccountModal}
+                                        className="mt-3 px-3 py-1.5 rounded-lg text-[10px] font-mono transition-opacity opacity-60 hover:opacity-100 cursor-pointer border mx-auto block"
+                                        style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}
+                                    >
+                                        {address.slice(0, 6)}...{address.slice(-4)} · switch wallet
+                                    </button>
                                 )}
                             </div>
                         </div>

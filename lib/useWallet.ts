@@ -7,7 +7,7 @@ import { base } from "wagmi/chains";
 import { getConnectorClient } from "@wagmi/core";
 import { BrowserProvider, JsonRpcSigner } from "ethers";
 import type { Account, Chain, Client, Transport } from "viem";
-import { useConnectModal } from "@rainbow-me/rainbowkit";
+import { useConnectModal, useAccountModal } from "@rainbow-me/rainbowkit";
 
 const BASE_CHAIN_ID = 8453;
 const ROBINHOOD_CHAIN_ID = 4663;
@@ -49,6 +49,7 @@ export function useWallet() {
   const { switchChain } = useSwitchChain();
   const config = useConfig();
   const { openConnectModal } = useConnectModal();
+  const { openAccountModal } = useAccountModal();
 
   const [signer, setSigner] = useState<JsonRpcSigner | null>(null);
   const [provider, setProvider] = useState<BrowserProvider | null>(null);
@@ -110,6 +111,7 @@ export function useWallet() {
     isConnecting,
     hasEthereum: typeof window !== "undefined" && !!window.ethereum,
     connect: connectWallet,
+    openAccountModal,
     disconnect,
     switchToBase,
     switchToRobinhood,

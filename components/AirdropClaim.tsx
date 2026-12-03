@@ -19,7 +19,7 @@ type TxStatus = "idle" | "pending" | "confirming" | "success" | "error";
 
 export default function AirdropClaim() {
   const { width, height } = useWindowSize();
-  const { address, isConnected, isOnRobinhood, signer, connect, isConnecting, switchToRobinhood } = useWallet();
+  const { address, isConnected, isOnRobinhood, signer, connect, isConnecting, switchToRobinhood, openAccountModal } = useWallet();
 
   const [entry, setEntry] = useState<AirdropEntry | null | undefined>(undefined); // undefined = loading, null = ineligible
   const [alreadyClaimed, setAlreadyClaimed] = useState(false);
@@ -142,9 +142,19 @@ export default function AirdropClaim() {
             <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text-primary)" }}>
               $SNIFF Airdrop
             </h2>
-            <p className="text-xs px-2 mb-6" style={{ color: "var(--text-muted)" }}>
+            <p className="text-xs px-2 mb-4" style={{ color: "var(--text-muted)" }}>
               For early Base holders. Claim your new $SNIFF on Robinhood Chain{deadlineDate ? ` until ${deadlineDate}` : ""}.
             </p>
+
+            {isConnected && address && (
+              <button
+                onClick={openAccountModal}
+                className="mb-4 px-3 py-1.5 rounded-lg text-[10px] font-mono transition-opacity opacity-60 hover:opacity-100 cursor-pointer border"
+                style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}
+              >
+                {address.slice(0, 6)}...{address.slice(-4)} · switch wallet
+              </button>
+            )}
 
             {!isConnected ? (
               <button
