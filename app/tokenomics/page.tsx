@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AirdropWallets from "@/components/AirdropWallets";
 
 export const metadata = {
   title: "$SNIFF Tokenomics - TokenSniff",
@@ -172,6 +173,8 @@ export default function TokenomicsPage() {
               </div>
             ))}
           </div>
+
+          <AirdropWallets />
 
           <div className="flex justify-center pt-1">
             <a
