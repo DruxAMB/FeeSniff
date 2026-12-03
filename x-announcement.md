@@ -75,14 +75,15 @@ Notes:
 
 ## Post 3. Airdrop live (post AT/AFTER launch)
 
-> $SNIFF holders from Feb. go claim.
+> $SNIFF holders from February: your claim is live.
 >
-> connect your wallet on tokensniff, claim your new $SNIFF on Robinhood Chain. 66 wallets, tiered by how early you were. 9 weeks, then unclaimed goes to the community treasury.
+> 66 wallets, tiered by how early you were. 3,000,000 $SNIFF funded into the claim contract, paid out of our pocket, not the new supply.
 >
-> this came out of our pocket, not the new supply. the old token died to snipers. we owed holders better.
+> connect your wallet, claim on tokensniff.fun/claim. window closes Feb 3 - whatever's unclaimed sweeps back to the community treasury after that.
 >
-> new home: pons.family. new tools: sniff any pons launch's creator earnings.
+> the old token died to snipers. we owed holders better.
 >
+> claim contract: 0xDCB0F5C4304491C2f8B43451731f8fF1580f3678
 > CA: 0xc672b8804dd295d32b18400328616f231fb23a28
 
 ## Post 4. Launch day - token live + product pitch (post AT launch, then pin)
